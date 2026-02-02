@@ -127,6 +127,10 @@ function createFilterElement(name, unit = "%", value, min, max) {
 }
 
 
+
+
+
+
 function createFilters(){
 
 
@@ -143,6 +147,8 @@ function createFilters(){
 
 })
 }
+
+createFilters()
 
 
 
@@ -281,5 +287,18 @@ applyfilters()
 
 filtersContainer.innerHTML="";
 
+createFilters();
 
+
+})
+
+
+
+
+downloadButton.addEventListener("click",()=>{
+
+    const link=document.createElement("a");
+    link.download="edited-image.png";
+    link.href=imageCanvas.toDataURL();
+    link.click()
 })
